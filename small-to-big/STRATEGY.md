@@ -40,3 +40,23 @@ The manager decides this; Vuk sets the general rules and checks results (2026-11
 **Update 2026-11-28 20:45 SGT (Vuk).** First focus for cpu-3: predict a published big-model paper from CPU runs. Calibrate on Bjorck et al. 2024 (copy its setup at CPU size, get its lr-vs-horizon exponent at 4+ widths), then with the setup unchanged freeze predictions for DeepSeek LLM 2024 and Step Law 2025 and score them. A disagreement is checked for a paper error (small chance) before the setup is changed. The decay-to-zero floor stays the claim this setup is meant to carry to big scale.
 
 **Update 2026-11-28 21:10 SGT.** Two new CPU boxes (2 vCPU ARM each) take the 3090's open items: cpu-4 runs T4 (Adam best lr vs width, work/adam-lr-width), cpu-5 runs T7 (Adam-Muon gap vs tokens per parameter, work/adam-vs-muon-cpu). Both start from the 3090 round 1-3 data.
+
+**Update 2026-11-28 22:30 SGT (Vuk: "I don't want to do Adam... do the most modern architecture and then do something more different", rent 8 more).** No Adam studies anywhere. Every box uses the modern testbed (RMSNorm, RoPE, QK-norm, SwiGLU, Muon on block matrices, Adam only on embeddings, norms and scalars). T4 and T7 are dropped. cpu-1..3 were told to drop their Adam arms (cpu-2's planned Adam warmup rounds, cpu-3's Adam arm). Eight more CPX22 boxes (2 vCPU x86, 4 GB) were rented, so there are 13 boxes, each on a different knob:
+
+| Box | Question (work/ folder) | Trial |
+|---|---|---|
+| cpu-1 | WSD decay share (wsd-decay) | T6 |
+| cpu-2 | Warmup length (warmup) | T5 |
+| cpu-3 | Best lr vs steps, decay-to-zero floor (lr-vs-steps) | T1 |
+| cpu-4 | Depth vs width at fixed parameters (depth-width) | T8 |
+| cpu-5 | Muon weight decay vs tokens per parameter (muon-weight-decay) | T9 |
+| cpu-6 | Critical batch size vs loss (critical-batch) | T3 |
+| cpu-7 | Muon momentum vs steps and batch (muon-momentum) | T10 |
+| cpu-8 | Data repetition: loss vs epochs (data-repetition) | T11 |
+| cpu-9 | Vocabulary size vs model size (vocab-size) | T12 |
+| cpu-10 | Sequence length vs compute (seq-length) | T13 |
+| cpu-11 | MoE expert granularity (moe-granularity) | T14 |
+| cpu-12 | Largest stable lr vs width and depth (max-stable-lr) | T15 |
+| cpu-13 | Does the best lr transfer across depth (depth-transfer) | T16 |
+
+**Update 2026-11-29 01:45 SGT (Vuk: "they should work auto for 10 hours or forever").** Every box runs `~/watchdog.sh` from cron every 10 minutes (source: work/boxes/_manager/watchdog.sh). It restarts Claude if its tmux session or process is gone. It nudges Claude toward its next rule-breaking run if the box trained nothing for 20 minutes while Claude was idle, or for an hour while Claude sat in a wait. It logs to ~/watchdog.log and waits out usage limits. Every task.md now ends with "Forever mode" (work/boxes/_manager/forever.md): no turn ends with the box idle, every wait loop has a time limit, a finished BLOG.md leads to testing its weakest term, and each study keeps a DISCOVERIES.md of findings marked "checked" or "early".
