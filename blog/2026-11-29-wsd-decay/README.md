@@ -133,8 +133,14 @@ and the bounce grows with the lr. The decay removes that bounce, so a higher lr 
 ## The big-model prediction, and where it may break
 
 **For a big run with a tuned peak lr and a batch near or below the critical batch, decay over about half of the
-steps (0.45-0.8 is safe); 20% will cost on the order of 0.02-0.05 nats, and the cost of a short decay grows with
+steps (0.4-0.6 is safe); 20% will cost on the order of 0.02-0.05 nats, and the cost of a short decay grows with
 width.**
+
+**GPU check (Kaggle T4, 2026-11-29).** Before any GPU run we froze the rule's picks. On 8-layer models with
+0.43M and 1.6M non-embedding parameters (8,000 steps, two lrs each), the best share on the grid 0.1-0.8 was
+0.4 in all 4 sweeps. The fitted knee formula picked 0.4 every time (regret 0). A fixed 0.6 lost 0.0017 nats on
+average, and a fixed 0.2 lost 0.0039. At 8 layers the best share sits nearer 0.4 than 0.6. A 25M-parameter
+sweep is queued. Details: [small-to-big/GPU-RESULTS.md](../../small-to-big/GPU-RESULTS.md).
 
 It may break:
 
