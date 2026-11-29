@@ -16,6 +16,8 @@ Started 2026-11-28 by Vuk. This folder is documentation only: the methods we try
 | max stable lr | -0.08 | does not transfer |
 | 9 other knobs | no GPU cell yet | CPU only |
 
+Later GPU runs (15 kernels, d512 ladders) refine these verdicts: see [GPU-RESULTS.md](GPU-RESULTS.md).
+
 Skill = 1 - (GPU error of the CPU forecast) / (GPU error of the default setting): 1 is perfect, 0 is no better than the default.
 
 What we learned about the method:
@@ -37,6 +39,7 @@ Score of a method = how many known big-model laws it recovers (direction right, 
 
 ## Files
 
+- [GPU-RESULTS.md](GPU-RESULTS.md): GPU scores of every frozen CPU forecast, and answer vs size for each knob.
 - [METHODS.md](METHODS.md): the methods, each with how it works, what it can and cannot reach, and its calibration test.
 - [ANSWER-KEY.md](ANSWER-KEY.md): published big-model numbers and laws we check against. Values from training data are marked "verify" until checked against the paper.
 - [TRIALS.md](TRIALS.md): every trial: method, box, question, result, verdict.
