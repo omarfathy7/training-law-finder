@@ -28,3 +28,7 @@ drafts/*/*.out
 /speedrun/tracks/*/data/
 /speedrun/tracks/*/out/
 !prereg/*.jsonl
+
+# small-to-big data goes to HF
+small-to-big/proxy-scores.jsonl
+small-to-big/*.local.md
