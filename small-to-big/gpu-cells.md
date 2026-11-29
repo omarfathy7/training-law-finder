@@ -3,7 +3,7 @@
 Each cell is a fixed GPU setting that a CPU box predicts before it runs. The box freezes its prediction
 (sha256 + time) after reading the cell note in its `~/research/` and before the kernel is pushed. Scores go to
 `small-to-big/proxy-scores.jsonl` (rows with `_src: work/gpu-scale-wsd/proxy-scores.jsonl`, `frozen: true`).
-Code: `work/gpu-scale-wsd/kaggle/wsd_branch.py` (testbed model: RMSNorm, RoPE, QK-norm, SwiGLU, untied head,
+Results: [GPU-RESULTS.md](GPU-RESULTS.md). Code: [`tools/kaggle/wsd_branch.py`](../tools/kaggle/README.md) (testbed model: RMSNorm, RoPE, QK-norm, SwiGLU, untied head,
 Muon on block matrices, Adam on the rest), packed by `make_kernel.py`, scored by `score.py` (WSD) and
 `score_gpu.py` (r2m, r3b, r4r). Common settings: FineWeb-Edu, vocab 1,024, seq 256, 8 layers, heads = d/64,
 fp16 + torch.compile, no weight decay. Kernels run 20-30 minutes; output arrives when a kernel ends.
