@@ -7,6 +7,8 @@ Vuk Rosić, 27 November 2026
 **PDF:** [zenodo.org/records/24575890](https://zenodo.org/records/24575890) ·
 **DOI:** [10.5281/zenodo.24575889](https://doi.org/10.5281/zenodo.24575889)
 
+**Continued in its own repo, with open tasks for contributors:** [Open-Superintelligence-Lab/llm-forgetting-rules](https://github.com/Open-Superintelligence-Lab/llm-forgetting-rules)
+
 ## Abstract
 
 We give seven rules for how a small language model forgets facts it stops seeing during training, each with a label for how sure we are. They come from 375 transformers (0.12M to 126M parameters) trained with Muon, with made-up facts shown in one window of each run. The main rule: facts fade with S, the learning rate summed over the steps after the facts, not with the number of steps. So lowering the learning rate after the facts keeps the most: a cosine schedule keeps 29% where a constant one keeps 2%. One formula, kept = 1/(1 + (rS)^q), turns the rules into a prediction made before training. For model widths it never saw, it is off by 4.4 percentage points, and the error does not grow with model size across a 1,000-fold range. Its one test beyond that range, a 503M-parameter model, was committed before the result: 24.1% predicted, 24.2% measured. The runs, formula and code are public, so the ten constants can be refitted to larger models. Repeated facts and other optimizers are not tested.
