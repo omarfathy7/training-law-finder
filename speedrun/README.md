@@ -80,3 +80,5 @@ Pick a track and follow its README. Open a pull request that adds one folder,
 
 Add your row to the track's leaderboard. From the repository root, `python3 tools/check.py` must pass;
 it runs `common/check_submission.py` on every record. A maintainer reruns a new record before it goes on the board.
+When a record is merged, the maintainer points the track README's "Start from the current record" line at it,
+so the next person starts from the best code, not the baseline.

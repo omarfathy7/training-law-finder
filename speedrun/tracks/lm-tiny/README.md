@@ -2,6 +2,8 @@
 
 Train the best language model you can with 1e14 training FLOPs, scored by validation bits per byte on FineWeb-Edu.
 
+**Start from the current record:** [`records/2026-12-01_sp4096-one-layer/`](records/2026-12-01_sp4096-one-layer/) (1.5946 bpb); its README says how to build its sp4096 tokenizer first. The `train.py` in this folder is the baseline (1.9319).
+
 | model | data | metric | constraint | hardware | baseline |
 |---|---|---|---|---|---|
 | language model | FineWeb-Edu ([vukrosic/training-law-speedrun](https://huggingface.co/datasets/vukrosic/training-law-speedrun)) | validation bits per byte, lower is better | 1e14 training FLOPs | MacBook (M4, mps), or any machine | 1.9319 bpb |

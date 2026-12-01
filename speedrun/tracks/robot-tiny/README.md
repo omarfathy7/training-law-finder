@@ -3,6 +3,8 @@
 Train the best robot policy you can from 206 human demonstrations with 2e13 training FLOPs: push a T-shaped block
 onto a target with a round pusher. Scored by mean coverage of the target on 50 fixed evaluation episodes.
 
+**Start from the current record:** [`records/2026-12-01_local-frame-mixture/`](records/2026-12-01_local-frame-mixture/) (0.96), run from this folder with `python3 records/2026-12-01_local-frame-mixture/train.py`. The `train.py` in this folder is the baseline (0.57).
+
 | model | data | metric | constraint | hardware | baseline |
 |---|---|---|---|---|---|
 | robot policy, imitation learning from state observations | PushT: Diffusion Policy's 206 human demonstrations (25,650 steps), `prepare_data.py`, sha256-pinned | mean coverage on 50 fixed episodes (seeds 100000-100049), higher is better | 2e13 training FLOPs (every op) | MacBook CPU (M-series), about 3-4 minutes, or any machine | 0.57 ± 0.06 |
