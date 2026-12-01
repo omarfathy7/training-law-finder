@@ -36,6 +36,7 @@ to 2e-5 pixels and 5e-15 in reward.
 
 | coverage | success | FLOPs | date | name | who | what changed |
 |---|---|---|---|---|---|---|
+| 0.96 ± 0.01 | 0.42 | 2.000e13 | 2026-12-01 | [local-frame-mixture](records/2026-12-01_local-frame-mixture/) | whynot-yr | MLP in block coordinates, mirrored demonstrations, four candidate 16-step plans |
 | 0.57 ± 0.06 | 0.10 | 2.000e13 | 2026-12-01 | [baseline](records/2026-12-01_baseline/) | vukrosic | behavior cloning MLP, 150,304 parameters, 2 observations in, 16 targets out, 8 executed, Adam |
 
 Reference scores, no training (`python3 eval.py`): the pusher staying still 0.08 ± 0.02, a random target every

@@ -1,0 +1,26 @@
+device cuda, params 168,580, budget 2e+13 FLOPs, examples 25,650
+FLOPs per step 5.157e+08 (fast count, 0.09s), steps 38785, epochs 774.2
+top ops {"mm": 340525056, "addmm": 171704320, "sum": 460800, "silu": 393216, "silu_backward": 393216, "zeros_like": 337160, "div": 259204, "add_": 168588, "lerp_": 168580, "mul_": 168580, "addcmul_": 168580, "sqrt": 168580}
+step 0/38785 loss 0.61859 flops 5.157e+08 time 0s
+step 2000/38785 loss 0.15144 flops 1.032e+12 time 16s
+step 4000/38785 loss 0.12613 flops 2.063e+12 time 42s
+step 6000/38785 loss 0.11296 flops 3.094e+12 time 78s
+step 8000/38785 loss 0.10387 flops 4.126e+12 time 102s
+step 10000/38785 loss 0.08998 flops 5.157e+12 time 120s
+step 12000/38785 loss 0.08979 flops 6.188e+12 time 137s
+step 14000/38785 loss 0.08197 flops 7.22e+12 time 149s
+step 16000/38785 loss 0.07505 flops 8.251e+12 time 165s
+step 18000/38785 loss 0.07019 flops 9.282e+12 time 179s
+step 20000/38785 loss 0.07240 flops 1.031e+13 time 195s
+step 22000/38785 loss 0.06863 flops 1.134e+13 time 210s
+step 24000/38785 loss 0.06906 flops 1.238e+13 time 227s
+step 26000/38785 loss 0.06473 flops 1.341e+13 time 244s
+step 28000/38785 loss 0.05954 flops 1.444e+13 time 258s
+step 30000/38785 loss 0.05777 flops 1.547e+13 time 270s
+step 32000/38785 loss 0.05630 flops 1.65e+13 time 285s
+step 34000/38785 loss 0.04921 flops 1.753e+13 time 299s
+step 36000/38785 loss 0.04410 flops 1.856e+13 time 313s
+step 38000/38785 loss 0.04669 flops 1.96e+13 time 330s
+step 38784/38785 loss 0.04531 flops 2e+13 time 337s
+full count 1.999e+13 (-0.07% vs fast) {"total": 19986635961520, "steps": 38785, "step_kinds": 2, "per_step": [515318696, 515655856], "top_ops": {"mm": 13207264296960, "addmm": 6659552051200, "sum": 17872128000, "silu": 15250882560, "silu_backward": 15250882560, "div": 10053227140, "add_": 6538685580, "lerp_": 6538375300, "mul_": 6538375300, "addcmul_": 6538375300, "sqrt": 6538375300, "addcdiv_": 6538375300}, "unknown_heavy": {}, "nonstandard": {"scatter": 19857920}}
+result {"coverage": 0.96, "coverage_se": 0.01, "coverage_text": "0.96 ± 0.01", "success": 0.42, "eval_flops": 639558000.0, "eval_seed": "public", "eval_seconds": 12.0, "version": 1, "flops": 19999700000000.0, "counter": "all-ops-v1", "full_count": 19986600000000.0, "budget": 20000000000000.0, "steps": 38785, "params": 168580, "device": "cuda", "train_seconds": 336.6, "peak_rss_mb": 1319}

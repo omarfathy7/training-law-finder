@@ -1,0 +1,17 @@
+{
+  "name": "local-frame-mixture",
+  "github": "whynot-yr",
+  "date": "2026-12-01",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU, CUDA",
+  "version": 1,
+  "coverage": 0.96,
+  "coverage_se": 0.01,
+  "success": 0.42,
+  "flops": 19999700000000.0,
+  "counter": "all-ops-v1",
+  "full_count": 19986600000000.0,
+  "eval_flops": 639558000.0,
+  "train_seconds": 336.6,
+  "params": 168580,
+  "peak_rss_mb": 1319
+}
