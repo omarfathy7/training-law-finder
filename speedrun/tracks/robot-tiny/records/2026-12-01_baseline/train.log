@@ -1,0 +1,51 @@
+device cpu, params 150,304, budget 2e+13 FLOPs, examples 25,650
+FLOPs per step 2.281e+08 (fast count, 0.00s), steps 87668, epochs 875.0
+top ops {"mm": 147849216, "addmm": 76546048, "mul": 786432, "zeros_like": 300608, "sum": 204800, "mish": 196608, "softplus": 196608, "tanh": 196608, "sigmoid": 196608, "fill_": 196608, "sub_": 196608, "add": 196608}
+standard ops, fast count is exact
+step 0/87668 loss 0.17655 flops 2.281e+08 time 0s
+step 2000/87668 loss 0.01589 flops 4.565e+11 time 6s
+step 4000/87668 loss 0.00933 flops 9.128e+11 time 12s
+step 6000/87668 loss 0.00875 flops 1.369e+12 time 17s
+step 8000/87668 loss 0.00789 flops 1.825e+12 time 24s
+step 10000/87668 loss 0.00761 flops 2.282e+12 time 30s
+step 12000/87668 loss 0.00522 flops 2.738e+12 time 36s
+step 14000/87668 loss 0.00502 flops 3.194e+12 time 42s
+step 16000/87668 loss 0.00482 flops 3.65e+12 time 48s
+step 18000/87668 loss 0.00380 flops 4.107e+12 time 54s
+step 20000/87668 loss 0.00418 flops 4.563e+12 time 59s
+step 22000/87668 loss 0.00354 flops 5.019e+12 time 65s
+step 24000/87668 loss 0.00336 flops 5.475e+12 time 71s
+step 26000/87668 loss 0.00294 flops 5.932e+12 time 77s
+step 28000/87668 loss 0.00319 flops 6.388e+12 time 83s
+step 30000/87668 loss 0.00227 flops 6.844e+12 time 89s
+step 32000/87668 loss 0.00256 flops 7.3e+12 time 94s
+step 34000/87668 loss 0.00280 flops 7.757e+12 time 100s
+step 36000/87668 loss 0.00242 flops 8.213e+12 time 106s
+step 38000/87668 loss 0.00213 flops 8.669e+12 time 112s
+step 40000/87668 loss 0.00235 flops 9.126e+12 time 118s
+step 42000/87668 loss 0.00217 flops 9.582e+12 time 124s
+step 44000/87668 loss 0.00206 flops 1.004e+13 time 130s
+step 46000/87668 loss 0.00214 flops 1.049e+13 time 135s
+step 48000/87668 loss 0.00195 flops 1.095e+13 time 141s
+step 50000/87668 loss 0.00171 flops 1.141e+13 time 147s
+step 52000/87668 loss 0.00182 flops 1.186e+13 time 153s
+step 54000/87668 loss 0.00189 flops 1.232e+13 time 159s
+step 56000/87668 loss 0.00152 flops 1.278e+13 time 165s
+step 58000/87668 loss 0.00163 flops 1.323e+13 time 171s
+step 60000/87668 loss 0.00146 flops 1.369e+13 time 177s
+step 62000/87668 loss 0.00137 flops 1.414e+13 time 183s
+step 64000/87668 loss 0.00153 flops 1.46e+13 time 188s
+step 66000/87668 loss 0.00159 flops 1.506e+13 time 194s
+step 68000/87668 loss 0.00137 flops 1.551e+13 time 200s
+step 70000/87668 loss 0.00127 flops 1.597e+13 time 206s
+step 72000/87668 loss 0.00116 flops 1.643e+13 time 212s
+step 74000/87668 loss 0.00114 flops 1.688e+13 time 218s
+step 76000/87668 loss 0.00110 flops 1.734e+13 time 224s
+step 78000/87668 loss 0.00116 flops 1.779e+13 time 230s
+step 80000/87668 loss 0.00117 flops 1.825e+13 time 236s
+step 82000/87668 loss 0.00115 flops 1.871e+13 time 242s
+step 84000/87668 loss 0.00096 flops 1.916e+13 time 248s
+step 86000/87668 loss 0.00119 flops 1.962e+13 time 253s
+step 87667/87668 loss 0.00092 flops 2e+13 time 258s
+full count 1.982e+13 (-0.91% vs fast) {"total": 19818386270676, "steps": 87668, "step_kinds": 2, "per_step": [226061801, 226362409], "top_ops": {"mm": 12961645068288, "addmm": 6710638936064, "sum": 17954406400, "mish": 17236230144, "mish_backward": 17236230144, "add_": 13177552416, "lerp_": 13176851072, "mul_": 13176851072, "addcmul_": 13176851072, "sqrt": 13176851072, "div": 13176851072, "addcdiv_": 13176851072}, "unknown_heavy": {}, "nonstandard": {}}
+result {"coverage": 0.57, "coverage_se": 0.06, "coverage_text": "0.57 ± 0.06", "success": 0.1, "eval_flops": 571260000.0, "eval_seed": "public", "eval_seconds": 12.1, "version": 1, "flops": 19999900000000.0, "counter": "all-ops-v1", "full_count": 19818400000000.0, "budget": 20000000000000.0, "steps": 87668, "params": 150304, "device": "cpu", "train_seconds": 258.4, "peak_rss_mb": 334}

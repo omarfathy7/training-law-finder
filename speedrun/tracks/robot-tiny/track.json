@@ -1,0 +1,46 @@
+{
+  "name": "robot-tiny",
+  "version": 1,
+  "model": "robot policy, imitation learning from demonstrations (state observations)",
+  "data": "PushT, Diffusion Policy's 206 human demonstrations (25,650 steps), prepare_data.py, sha256-pinned",
+  "metric": "coverage",
+  "lower_is_better": false,
+  "decimals": 2,
+  "eval_items": 50,
+  "constraint": "flops",
+  "budget": 2e13,
+  "eval_budget": 1e13,
+  "counter": "all-ops-v1",
+  "fields": ["coverage_se", "success", "version", "params", "train_seconds"],
+  "hardware": "MacBook CPU (M-series), or any machine: the count is the same everywhere",
+  "baseline": 0.57,
+  "fair_play": {
+    "rules": [
+      "Every op counts, with the lm-tiny counter (common/flops.py, all-ops-v1).",
+      "Count on a real device: the full count (--record) runs every step on the machine that trains.",
+      "Training data is only data/pusht.npz (the 206 demonstrations); the simulator is not used in training.",
+      "Evaluation runs only the trained policy: observations in, targets out, PyTorch ops, no calls into env.py, no weight updates.",
+      "Evaluation uses at most eval_budget FLOPs for the 50 episodes, counted by eval.py (eval_flops).",
+      "The evaluation seeds are only for scoring; the maintainer rerun also scores on a private seed.",
+      "No outside weights or data."
+    ],
+    "forbidden_in_train_py": {
+      "torch\\.compile": "torch.compile hides ops from the counter",
+      "\\btriton\\b|load_inline|cpp_extension|torch\\.library": "custom kernels hide ops from the counter",
+      "is_meta|device\\.type\\s*==\\s*[\"']meta|_python_dispatch|dispatch_mode|FlopCounterMode": "code must not check whether it is being counted",
+      "from_pretrained|torch\\.hub|huggingface_hub|hf_hub|snapshot_download": "no outside weights or data",
+      "\\bimport (requests|urllib|socket|http)\\b|\\bfrom (requests|urllib|socket|http)\\b": "no network calls",
+      "\\bimport env\\b|\\bfrom env\\b|PushT\\(|pymunk": "the simulator is not used in training or by the policy",
+      "1000[0-4][0-9]|SEED0|episode_scores": "the policy never reads the evaluation seeds",
+      "environ|getenv|PUSHT_EVAL_SEED": "code must not read the private-seed setting",
+      "enable_grad|set_grad_enabled": "evaluation runs under no_grad: no weight updates at test time"
+    },
+    "required_in_train_py": {
+      "flops\\.fast_count": "count FLOPs with common/flops.py",
+      "flops\\.Meter": "support the full count (--record)",
+      "ev\\.score": "score with eval.py"
+    },
+    "log_must_match": ["coverage", "flops", "eval_flops"],
+    "full_count_tolerance": 0.01
+  }
+}
