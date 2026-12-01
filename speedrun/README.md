@@ -7,7 +7,8 @@ meant for. Within a track everything else is free, so scores are comparable.
 
 The constraint differs per track. It can be training FLOPs, environment steps, wall time, peak memory, parameter
 count or training tokens. Each built track uses a budget that is the same on every machine (FLOPs that count
-every op, or environment steps), so its score does not depend on how fast the machine is.
+every op, environment steps, or for post-training FLOPs counted per processed token), so its score does not
+depend on how fast the machine is.
 
 ## Tracks
 
@@ -16,6 +17,7 @@ every op, or environment steps), so its score does not depend on how fast the ma
 | [lm-tiny](tracks/lm-tiny/) | language model | FineWeb-Edu | validation bits per byte | 1e14 training FLOPs (every op), 16 MB artifact | MacBook (M4, mps) | 1.7682 bpb |
 | [world-model-tiny](tracks/world-model-tiny/) | action-conditioned frame predictor | bouncing balls + a square moved by actions, generated locally | 12-frame rollout score, 0-100 (100 = repeating the last frame) | 1e14 training FLOPs (every op) | MacBook (M4, mps) | 20.0 ± 0.9 |
 | [rl-tiny](tracks/rl-tiny/) | RL agent | Snake, 10 x 10 with random pillars, runs locally | mean food per game on 256 fixed games | 2e6 environment steps | MacBook (M4, mps) | 9.1 ± 0.3 food |
+| [post-training](tracks/post-training/) | SmolLM2 135M / 360M / 1.7B + RL | Countdown + arithmetic (numpy) | held-out accuracy, FineWeb-Edu loss rise at most 0.05 | 1e14 / 2.7e14 / 1.27e15 RL FLOPs, counted per token | laptop CPU (135M), one 16 GB GPU | not run yet |
 
 Planned:
 
