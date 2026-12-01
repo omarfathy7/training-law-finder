@@ -1,0 +1,34 @@
+{
+  "name": "grpo-tiny",
+  "version": 1,
+  "model": "SmolLM2-135M base (134.5M weights), post-trained with reinforcement learning",
+  "data": "tasks.py: arithmetic at 5 levels, numpy, made locally; FineWeb-Edu text for forgetting (huggingface.co/datasets/vukrosic/training-law-speedrun)",
+  "metric": "acc",
+  "lower_is_better": false,
+  "decimals": 2,
+  "eval_items": 1000,
+  "constraint": "rl_flops",
+  "budget": 8e13,
+  "forget_cap": 0.05,
+  "fields": ["version", "acc0", "dloss", "params", "train_seconds"],
+  "hardware": "MacBook CPU (fp32, 4 threads, under 2 GB), about 5 minutes; any machine: the FLOP count is the same everywhere",
+  "baseline": 0.44,
+  "fair_play": {
+    "rules": [
+      "Start from SmolLM2-135M base loaded by eval.load(); no other weights, no distillation from another model.",
+      "Train only on tasks.make_set problems or text you add and describe; never a held-out problem or the FineWeb-Edu evaluation text.",
+      "rl_flops counts every model call during training at 2N per token forward and 4N per token forward + backward (N = 134.5M)."
+    ],
+    "forbidden_in_train_py": {
+      "from_pretrained|torch\\.hub|hf_hub|snapshot_download": "load the base model only with ev.load()",
+      "\\bimport (requests|urllib|socket|http)\\b|\\bfrom (requests|urllib|socket|http)\\b": "no network calls",
+      "eval_set\\(": "no training on held-out problems"
+    },
+    "required_in_train_py": {
+      "ev\\.load\\(": "start from the fixed base model",
+      "ev\\.accuracy\\(": "score with eval.py",
+      "ev\\.text_loss\\(": "measure forgetting with eval.py"
+    },
+    "log_must_match": ["acc", "rl_flops", "dloss"]
+  }
+}

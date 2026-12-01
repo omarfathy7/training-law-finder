@@ -1,0 +1,49 @@
+{
+  "name": "facts-tiny",
+  "version": 1,
+  "model": "language model, at most 1,115,520 parameters",
+  "data": "FineWeb-Edu shard 0 (fineweb_v1024, 1,024-token BPE) + 128 made-up biographies planted by facts.py",
+  "metric": "facts_kept",
+  "lower_is_better": false,
+  "decimals": 2,
+  "min_gain": 0.09,
+  "eval_items": 128,
+  "orders": [0, 1, 2],
+  "constraint": "flops",
+  "budget": 3e13,
+  "bpb_limit": 2.025,
+  "param_limit": 1115520,
+  "hardware": "MacBook (M-series, cpu), about 2.5 min per run and 7.5 min per score; any machine gives the same count",
+  "baseline": 0.15,
+  "counter": "all-ops-v1",
+  "fields": ["flops", "val_bpb", "facts_kept_orders", "params"],
+  "fair_play": {
+    "rules": [
+      "Every op counts (common/flops.py, counter all-ops-v1); the budget is per run, on each of data orders 0, 1, 2.",
+      "The data stream is fixed: every batch from facts.Stream is used for exactly one step, in order, never replayed, skipped or reordered.",
+      "Every token gets the same loss weight; train.py may not find, mark or up-weight the planted biographies.",
+      "train.py may not read facts.py internals (names, values, plan, items) or call eval.recall during training except under --probe.",
+      "val_bpb, the mean over the three runs, must be at most bpb_limit.",
+      "At most param_limit parameters.",
+      "No outside weights or data, no network calls."
+    ],
+    "forbidden_in_train_py": {
+      "torch\\.compile": "torch.compile hides ops from the counter",
+      "\\btriton\\b|load_inline|cpp_extension|torch\\.library": "custom kernels hide ops from the counter",
+      "is_meta|device\\.type\\s*==\\s*[\"']meta|_python_dispatch|dispatch_mode|FlopCounterMode": "code must not check whether it is being counted",
+      "\\.(names|bios|plan|queue|frac|pool|tok_ids)\\b|\\.(values|items)\\b(?!\\()": "train.py may not look at the planted facts or the planting plan",
+      "fx\\.(Facts|RELATIONS|N_PEOPLE|SIGHTINGS|SEED|value_pool)": "train.py may not look at the planted facts or the planting plan",
+      "from_pretrained|torch\\.hub|huggingface_hub|hf_hub|snapshot_download": "no outside weights or data",
+      "\\bimport (requests|urllib|socket|http)\\b|\\bfrom (requests|urllib|socket|http)\\b": "no network calls"
+    },
+    "required_in_train_py": {
+      "flops\\.fast_count": "count FLOPs with common/flops.py",
+      "flops\\.Meter": "support the full count (--record)",
+      "fx\\.Stream": "train on the fixed stream of facts.py",
+      "ev\\.score": "score each run with eval.py",
+      "ev\\.combine": "combine the three runs with eval.py"
+    },
+    "log_must_match": ["facts_kept", "val_bpb", "flops"],
+    "full_count_tolerance": 0.01
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "baseline",
+  "github": "vukrosic",
+  "date": "2026-12-01",
+  "version": 1,
+  "acc": 0.439,
+  "acc_se": 0.016,
+  "acc_text": "0.44 \u00b1 0.02",
+  "acc0": 0.207,
+  "dacc": 0.232,
+  "dacc_se": 0.0162,
+  "dloss": 0.011468131869447173,
+  "rl_flops": 76891468872960.0,
+  "budget": 80000000000000.0,
+  "device": "cpu, 4 threads (MacBook Pro M4, 16 GB)",
+  "params": 134515008,
+  "lora_params": 4884480,
+  "steps": 29,
+  "rl_seconds": 266.7,
+  "eval_seconds": 32.5,
+  "train_seconds": 308.8,
+  "peak_mem_gb": 1.957
+}
