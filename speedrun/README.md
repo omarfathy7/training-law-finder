@@ -20,7 +20,7 @@ depend on how fast the machine is.
 | [grpo-tiny](tracks/grpo-tiny/) | SmolLM2-135M base + GRPO | arithmetic, 5 levels (numpy) | held-out accuracy, FineWeb-Edu loss rise at most 0.05 | 8e13 RL FLOPs, counted per token | MacBook CPU, about 5 min | 0.44 ± 0.02 |
 | [facts-tiny](tracks/facts-tiny/) | language model, at most 1.1M parameters | FineWeb-Edu + 128 made-up biographies planted once mid-run | share of 512 planted facts known at the end; validation bits per byte at most 2.025 | 3e13 training FLOPs per run (every op) | MacBook CPU, about 2.5 min per run | 0.15 ± 0.03 |
 | [post-training](tracks/post-training/) | SmolLM2 135M / 360M / 1.7B + RL | Countdown + arithmetic (numpy) | held-out accuracy, FineWeb-Edu loss rise at most 0.05 | 1e14 / 2.7e14 / 1.27e15 RL FLOPs, counted per token | laptop CPU (135M), one 16 GB GPU | not run yet |
-| [robot-tiny](tracks/robot-tiny/) | robot policy, imitation learning | PushT: 206 human demos (Diffusion Policy), state observations | mean coverage on 50 fixed episodes | 2e13 training FLOPs (every op) | MacBook CPU, about 4 min | 0.57 ± 0.06 |
+| [robot-tiny](tracks/robot-tiny/) | robot policy, imitation learning | PushT: 206 human demos (Diffusion Policy), state observations | mean coverage on 50 fixed episodes | 2e13 training FLOPs (every op) | MacBook CPU, about 4 min | 0.96 ± 0.01 |
 
 Planned:
 
