@@ -1,0 +1,21 @@
+{
+  "name": "baseline",
+  "github": "vukrosic",
+  "date": "2026-12-01",
+  "version": 1,
+  "facts_kept": 0.148,
+  "facts_kept_se": 0.0066,
+  "facts_kept_text": "0.15 ± 0.03",
+  "facts_kept_orders": [0.1523, 0.1562, 0.1348],
+  "val_bpb": 2.0192,
+  "val_bpb_orders": [2.0217, 2.0179, 2.0179],
+  "flops": 29977200000000.0,
+  "counter": "all-ops-v1",
+  "budget": 30000000000000.0,
+  "steps": 464,
+  "tokens": 3801088,
+  "params": 1115520,
+  "device": "cpu, 4 threads (MacBook M-series)",
+  "train_seconds": 551.3,
+  "eval_seconds": 34.2
+}

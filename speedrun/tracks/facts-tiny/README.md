@@ -19,7 +19,7 @@ rate 2%. This track asks what else keeps facts, at a fixed compute budget and a 
 
 | facts kept | val_bpb | FLOPs per run | date | name | who | what changed |
 |---|---|---|---|---|---|---|
-| 0.15 ± 0.03 | 2.0192 | 2.998e13 | 2026-12-01 | baseline (result line in [STATUS.md](STATUS.md)) | vukrosic | 4 layers, width 128, 1,115,520 parameters, Muon + Adam, warmup then cosine to 0 |
+| 0.15 ± 0.03 | 2.0192 | 2.998e13 | 2026-12-01 | [baseline](records/2026-12-01_baseline/) | vukrosic | 4 layers, width 128, 1,115,520 parameters, Muon + Adam, warmup then cosine to 0 |
 
 ## The facts
 
@@ -85,6 +85,23 @@ Each rule blocks one shortcut; `common/check_submission.py` checks the patterns 
 
 Wall times are for an M-series MacBook CPU with 4 threads, 0.32 s per step, about 1.5 GB of memory; other
 work on the machine slows it (runs took 140-218 s at load average 9), and the score does not depend on it.
+
+## Submit
+
+Open a pull request that adds one folder, `records/<date>_<name>/`, with:
+
+1. `README.md`: what you changed and why, in a few lines.
+2. `submission.json`: `name`, `github`, `date`, `device`, `version` (1), `facts_kept`, `facts_kept_se`,
+   `facts_kept_orders`, `val_bpb`, `flops`, `counter` (`all-ops-v1`), `train_seconds`, `params`, plus
+   `per_item.json` (the 128 per-person scores, about 2 KB).
+3. `train.log`: the log of `train.py --record`, trimmed to under 50 KB. Its last line is `result {...}` with the
+   three runs' scores and the full count of the first run.
+4. `train.py`: the exact script. It must run with `python3 records/<date>_<name>/train.py` from this folder.
+   If it needs other packages, add `requirements.txt`.
+
+Add your row to the leaderboard above in the same pull request. `python3 tools/check.py` (from the repository root)
+must pass; it runs `speedrun/common/check_submission.py` on every record. A maintainer reruns the record and
+checks the 0.09 gain and the paired per-person test before it goes on the board.
 
 ## Measurements behind the design (2026-12-01)
 

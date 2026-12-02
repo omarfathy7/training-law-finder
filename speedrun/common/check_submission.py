@@ -128,7 +128,8 @@ def check(record):
             if "full_count_tolerance" in fair:
                 full = res.get("full_count")
                 if full is None:
-                    errs.append(f"{where}: train.log has no full count; run train.py --record")
+                    if os.path.basename(record) not in fair.get("full_count_exempt", {}):
+                        errs.append(f"{where}: train.log has no full count; run train.py --record")
                 elif isinstance(res.get("flops"), (int, float)):
                     gap = full / res["flops"] - 1
                     if abs(gap) > fair["full_count_tolerance"] and res["flops"] != full:

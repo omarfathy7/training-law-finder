@@ -1,0 +1,19 @@
+device cpu, params 1,115,520, budget 3e+13 FLOPs, data orders (0, 1, 2)
+FLOPs per step 6.461e+10 (fast count, 0.17s), steps 464, tokens 3,801,088
+standard ops, fast count is exact
+order 0 step 0/464 loss 6.9315 lr 0.111 planted 0 time 0s
+order 0 step 200/464 loss 2.0020 lr 0.625 planted 2751 time 77s
+order 0 step 400/464 loss 3.5204 lr 0.048 planted 8192 time 133s
+order 0 step 463/464 loss 3.5854 lr 0.000 planted 8192 time 150s
+order 0 {"facts_kept": 0.1523, "facts_right": 78, "facts_total": 512, "val_bpb": 2.0217, "flops": 29977200000000.0, "data_order": 0, "planted": 8192, "train_seconds": 149.6, "eval_seconds": 11.2}
+order 1 step 0/464 loss 6.9315 lr 0.111 planted 0 time 0s
+order 1 step 200/464 loss 2.1063 lr 0.625 planted 2751 time 49s
+order 1 step 400/464 loss 3.4519 lr 0.048 planted 8192 time 151s
+order 1 step 463/464 loss 3.5660 lr 0.000 planted 8192 time 184s
+order 1 {"facts_kept": 0.1562, "facts_right": 80, "facts_total": 512, "val_bpb": 2.0179, "flops": 29977200000000.0, "data_order": 1, "planted": 8192, "train_seconds": 183.7, "eval_seconds": 12.8}
+order 2 step 0/464 loss 6.9315 lr 0.111 planted 0 time 0s
+order 2 step 200/464 loss 2.1255 lr 0.625 planted 2751 time 104s
+order 2 step 400/464 loss 3.5353 lr 0.048 planted 8192 time 200s
+order 2 step 463/464 loss 3.5224 lr 0.000 planted 8192 time 218s
+order 2 {"facts_kept": 0.1348, "facts_right": 69, "facts_total": 512, "val_bpb": 2.0179, "flops": 29977200000000.0, "data_order": 2, "planted": 8192, "train_seconds": 218.0, "eval_seconds": 10.2}
+result {"facts_kept": 0.148, "facts_kept_se": 0.0066, "facts_kept_orders": [0.1523, 0.1562, 0.1348], "val_bpb": 2.0192, "val_bpb_orders": [2.0217, 2.0179, 2.0179], "bpb_limit": 9.0, "bpb_ok": true, "version": 1, "flops": 29977200000000.0, "counter": "all-ops-v1", "budget": 30000000000000.0, "steps": 464, "tokens": 3801088, "planted": 8192, "params": 1115520, "device": "cpu", "schedule": "cos", "train_seconds": 551.3, "eval_seconds": 34.2}

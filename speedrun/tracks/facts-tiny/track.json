@@ -44,6 +44,9 @@
       "ev\\.combine": "combine the three runs with eval.py"
     },
     "log_must_match": ["facts_kept", "val_bpb", "flops"],
+    "full_count_exempt": {
+      "2026-12-01_baseline": "run without --record; check_submission.py --count on 2026-12-02: full count of 3 cpu steps 6.44748e10 vs fast count 6.46061e10 (-0.20%), standard ops only"
+    },
     "full_count_tolerance": 0.01
   }
 }
