@@ -18,6 +18,8 @@ the constraint, the budget and the fair-play rules. The plain check (run by tool
    the artifact loader).
 6. The last `result` line of train.log matches submission.json, was scored on the whole validation set, and
    comes from a full count (--record) that agrees with the fast count within the track's tolerance.
+   On a track with "eval_budget" in track.json, the result also has eval_flops (every op of the model at
+   evaluation, counted by eval.py) within that cap and was scored on the public rollouts (eval_seed "public").
 7. On a track with "eval_items" in track.json: per_item.json holds that many per-item scores whose mean is the
    metric, and the record beats the record before it by more than 2 standard errors of the paired difference
    (common/stats.py); a smaller gain is "tie, not a record".
@@ -134,6 +136,15 @@ def check(record):
                                     f"by {gap:+.1%}; past {fair['full_count_tolerance']:.0%} the full count is the score")
                     if max(full, res["flops"]) > rules["budget"] * (1 + fair["full_count_tolerance"]):
                         errs.append(f"{where}: counted {max(full, res['flops']):.4g}, over the budget")
+            if "eval_budget" in rules:
+                ef = res.get("eval_flops")
+                if ef is None:
+                    if os.path.basename(record) not in fair.get("eval_flops_exempt", {}):
+                        errs.append(f"{where}: train.log has no eval_flops; score with the current eval.py")
+                elif not isinstance(ef, (int, float)) or ef > rules["eval_budget"]:
+                    errs.append(f"{where}: evaluation used {ef} FLOPs, over the cap {rules['eval_budget']:g}")
+                if res.get("eval_seed", "public") != "public":
+                    errs.append(f"{where}: scored on the private seed; submit the run on the public rollouts")
     return errs
 
 

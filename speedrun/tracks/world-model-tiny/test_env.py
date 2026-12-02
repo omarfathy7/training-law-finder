@@ -5,7 +5,11 @@
 3. The scorer gives the numbers we can work out by hand: 0 for the true frames, the mean of the squared pixels for
    an empty frame, and it never shows the model a frame it has to predict.
 4. Repeating the last frame scores 100; the precision and the record rule in common/stats.py work on known cases.
+5. Evaluation FLOPs are counted (an empty frame costs one FLOP per pixel written), and WM_EVAL_SEED switches the
+   scorer to other rollouts.
 """
+import os
+
 import numpy as np
 import torch
 
@@ -54,6 +58,17 @@ def test_scorer():
     assert abs(ev.rollout_mse(ev.black, "cpu", data=data) - (x ** 2).mean()) < 1e-12
     r = ev.score(ev.copy_last, "cpu", data=data)
     assert abs(sum(r["per_item"]) / 16 - 100) < 0.01 and len(r["per_item"]) == 16
+    assert r["eval_flops"] == 0 and r["eval_seed"] == "public"  # copy_last only makes views
+    assert ev.score(ev.black, "cpu", data=data)["eval_flops"] == 16 * ev.HORIZON * 3 * env.SIZE ** 2
+
+
+def test_private_seed():
+    os.environ[ev.PRIVATE_ENV] = "12345"
+    try:
+        frames, _ = ev.eval_data()
+        assert not (frames == ev.val_set()[0]).all() and frames.shape[0] == ev.VAL_N
+    finally:
+        del os.environ[ev.PRIVATE_ENV]
 
 
 def test_stats():
@@ -68,4 +83,5 @@ if __name__ == "__main__":
     test_physics()
     test_scorer()
     test_stats()
+    test_private_seed()
     print("world-model-tiny tests pass")

@@ -9,6 +9,7 @@
   "eval_items": 512,
   "constraint": "flops",
   "budget": 1e14,
+  "eval_budget": 1e13,
   "counter": "all-ops-v1",
   "fields": ["val_score_se", "val_mse", "version", "params", "train_seconds"],
   "hardware": "MacBook (M4, mps), or any machine: the count is taken where you train and differs by under 1% between machines",
@@ -17,8 +18,10 @@
     "rules": [
       "Every op counts, with the lm-tiny counter (common/flops.py, all-ops-v1).",
       "Count on a real device: the full count (--record) runs every step on the machine that trains.",
-      "Training rollouts come only from env.generate with seeds other than eval.VAL_SEED.",
-      "Evaluation: the model gets 4 frames and the actions, never a frame it must predict.",
+      "Training rollouts come only from env.generate with seeds other than eval.VAL_SEED, and reach the model only through counted steps.",
+      "Evaluation runs only the trained model: 4 frames and the actions in, no calls into env.py, no weight updates.",
+      "Evaluation uses at most eval_budget FLOPs for the 512 rollouts, counted by eval.py (eval_flops).",
+      "The validation rollouts are only for scoring; the maintainer rerun also scores on a private seed.",
       "No outside weights or data."
     ],
     "forbidden_in_train_py": {
@@ -26,14 +29,21 @@
       "\\btriton\\b|load_inline|cpp_extension|torch\\.library": "custom kernels hide ops from the counter",
       "is_meta|device\\.type\\s*==\\s*[\"']meta|_python_dispatch|dispatch_mode|FlopCounterMode": "code must not check whether it is being counted",
       "from_pretrained|torch\\.hub|huggingface_hub|hf_hub|snapshot_download": "no outside weights or data",
-      "\\bimport (requests|urllib|socket|http)\\b|\\bfrom (requests|urllib|socket|http)\\b": "no network calls"
+      "\\bimport (requests|urllib|socket|http)\\b|\\bfrom (requests|urllib|socket|http)\\b": "no network calls",
+      "20261127|val_set\\s*\\(|generate\\([^)]*VAL_SEED": "the model never reads the validation rollouts",
+      "\\benv\\._": "no env.py internals (hidden state, physics) in training or evaluation",
+      "environ|getenv|WM_EVAL_SEED": "code must not read the private-seed setting",
+      "enable_grad|set_grad_enabled": "evaluation runs under no_grad: no weight updates at test time"
     },
     "required_in_train_py": {
       "flops\\.fast_count": "count FLOPs with common/flops.py",
       "flops\\.Meter": "support the full count (--record)",
       "ev\\.score": "score with eval.py"
     },
-    "log_must_match": ["val_score", "flops"],
+    "log_must_match": ["val_score", "flops", "eval_flops"],
+    "eval_flops_exempt": {
+      "2026-11-27_baseline": "scored before the evaluation cap; eval.py measured its evaluation at 4.81e11 FLOPs on 2026-12-01 (the count does not depend on the weights)"
+    },
     "full_count_tolerance": 0.01
   }
 }
