@@ -15,3 +15,9 @@ python3 records/2026-12-01_local-frame-mixture/train.py --record
 The frozen weights also scored 0.91 ± 0.03 on a separate local test (470000–470049), with 16/50 successes. The maintainer supplies the private evaluation starts for an official record.
 
 The run used Python 3.11.15, PyTorch 2.7.0+cu128, NumPy 1.26.4 and pymunk 6.2.1.
+
+## Maintainer rerun (2026-12-01)
+
+The maintainer retrained the record from scratch on a MacBook CPU: 0.95 ± 0.02 coverage, 25/50 solved on the
+public starts. The same retrained policy scored 0.97 ± 0.02, 23/50 solved, on 50 private starts that are not in
+the repository. Both agree with the submitted 0.96 within 2 standard errors.

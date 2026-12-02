@@ -3,6 +3,9 @@
 State: track built, baseline record run on this Mac (cpu), record folder passes `common/check_submission.py`.
 Nothing committed.
 
+Update 2026-12-02: committed and public. Current record 0.96 ± 0.01 (records/2026-12-01_local-frame-mixture/);
+maintainer rerun on a MacBook CPU 0.95 ± 0.02, private starts 0.97 ± 0.02 (record README).
+
 Baseline result line (`python3 train.py --record`, records/2026-12-01_baseline/train.log):
 
     result {"coverage": 0.57, "coverage_se": 0.06, "coverage_text": "0.57 ± 0.06", "success": 0.1, "eval_flops": 571260000.0, "eval_seed": "public", "eval_seconds": 12.1, "version": 1, "flops": 19999900000000.0, "counter": "all-ops-v1", "full_count": 19818400000000.0, "budget": 20000000000000.0, "steps": 87668, "params": 150304, "device": "cpu", "train_seconds": 258.4, "peak_rss_mb": 334}
